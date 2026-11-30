@@ -1,0 +1,16 @@
+/* ألوان حمزة: مأخوذة من اللوجو (أسود وفضي ودهبي)
+   الصفحة دايمًا غامقة عشان خلفية اللوجو غامقة.
+   الملف ده بيتحمّل بعد shared/style.css فبيغطي على ألوانه في الوضعين. */
+
+:root {
+  --tile: #0d0e12;          /* نفس لون خلفية اللوجو */
+  --grout: transparent;
+  --paper: #16171c;
+  --panel-line: #25262d;
+  --ink: #ececef;
+  --muted: #9b9ca4;
+  --leader: #3b3c44;
+  --accent: #dcb76c;        /* الدهبي */
+  --on-accent: #0d0e12;
+  color-scheme: dark;
+}

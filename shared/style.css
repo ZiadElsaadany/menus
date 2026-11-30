@@ -1,15 +1,19 @@
-/* التصميم المشترك لكل صفحات الأسعار */
+/* التصميم المشترك لكل صفحات الأسعار
+   كل محل يقدر يغيّر الألوان من ملف theme.css في الفولدر بتاعه */
 
 :root {
   --tile: #d6e8e3;          /* بلاط الحيطة */
   --grout: rgba(255, 255, 255, 0.6);
   --paper: #fdfdfb;         /* ورقة المنيو */
+  --panel-line: transparent;
   --ink: #15233f;           /* الكتابة */
   --board: #15233f;         /* اليافطة */
   --board-text: #ffffff;
   --muted: #5f6f7a;
   --leader: #b7c3c8;
-  --red: #c42a3c;           /* أحمر عمود الحلاق */
+  --accent: #c42a3c;        /* لون العناوين والعرض */
+  --on-accent: #ffffff;
+  --pole-red: #c42a3c;      /* ألوان عمود الحلاق */
   --pole-white: #ffffff;
   --pole-blue: #24427a;
   color-scheme: light;
@@ -25,7 +29,8 @@
     --board-text: #ffffff;
     --muted: #9fb0bb;
     --leader: #3d4f66;
-    --red: #e4566a;
+    --accent: #e4566a;
+    --on-accent: #17243b;
     --pole-white: #e9edf1;
     --pole-blue: #3b62a8;
     color-scheme: dark;
@@ -62,7 +67,7 @@ body {
   margin: 0 auto;
 }
 
-/* ===== اليافطة ===== */
+/* ===== اليافطة (للمحلات اللي ملهاش لوجو) ===== */
 
 .sign {
   background: var(--board);
@@ -78,7 +83,7 @@ body {
   height: 14px;
   background: repeating-linear-gradient(
     45deg,
-    var(--red) 0 var(--stripe),
+    var(--pole-red) 0 var(--stripe),
     var(--pole-white) var(--stripe) calc(var(--stripe) * 2),
     var(--pole-blue) calc(var(--stripe) * 2) calc(var(--stripe) * 3),
     var(--pole-white) calc(var(--stripe) * 3) calc(var(--stripe) * 4)
@@ -120,13 +125,40 @@ body {
   opacity: 0.82;
 }
 
+/* ===== هيدر باللوجو (للمحلات اللي ليها لوجو) ===== */
+
+.brand {
+  --logo: min(100%, 340px);
+  text-align: center;
+  padding-top: 8px;
+}
+
+.brand img {
+  display: block;
+  width: var(--logo);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.brand h1 {
+  /* بيطلع فوق الجزء الفاضي اللي تحت اللوجو */
+  margin: calc(var(--logo) * -0.14) 0 0;
+  position: relative;
+  font-family: "Aref Ruqaa", "Alexandria", serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 12vw, 3.3rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
 /* ===== العرض ===== */
 
 .offer {
   margin: 22px 0 0;
   padding: 16px 18px;
   background: var(--paper);
-  border: 2px solid var(--red);
+  border: 2px solid var(--accent);
   border-radius: 8px;
   display: grid;
   grid-template-columns: 1fr auto;
@@ -139,8 +171,8 @@ body {
   justify-self: start;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--paper);
-  background: var(--red);
+  color: var(--on-accent);
+  background: var(--accent);
   padding: 0 10px;
   border-radius: 4px;
   line-height: 1.8;
@@ -161,7 +193,7 @@ body {
   display: block;
   font-size: 1.75rem;
   font-weight: 800;
-  color: var(--red);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -182,6 +214,7 @@ body {
   margin: 22px 0 0;
   padding: 18px 18px 8px;
   background: var(--paper);
+  border: 1px solid var(--panel-line);
   border-radius: 8px;
 }
 
@@ -193,7 +226,7 @@ body {
   margin: 0 0 6px;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--red);
+  color: var(--accent);
 }
 
 .list ul {
